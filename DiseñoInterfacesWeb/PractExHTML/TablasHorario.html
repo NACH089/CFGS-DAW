@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Horarios Curso Escolar</title>
+    <style>
+        /* Estilos generales de la tabla */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-family: system-ui;
+        }
+
+        th, td {
+            border: 0px solid white;
+            padding: .4rem;
+            text-align: center;
+        }
+
+        thead th {
+            background: #494d4d;
+            color: white;
+        }
+
+        tfoot td {
+            background: #494d4d;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Clases específicas para celdas especiales */
+        .titulo-horario {
+            background-color: rgb(170, 240, 240);
+            color: #494d4d;
+        }
+
+        .esquina-vacia {
+            background-color: white;
+        }
+
+        .columna-hora {
+            background-color: bisque;
+            color: black;
+        }
+
+        .recreo {
+            background-color: rgb(87, 90, 89);
+            color: white;
+        }
+
+        .leyenda {
+            text-align: left;
+        }
+
+        /* Clases por asignatura */
+        .ing {
+            background-color: rgb(11, 149, 149);
+            color: white;
+        }
+
+        .diw {
+            background-color: #dd6565;
+            color: white;
+        }
+
+        .wp {
+            background-color: rgb(146, 21, 155);
+            color: white;
+        }
+
+        .dwec {
+            background-color: rgb(228, 210, 11);
+            color: white;
+        }
+
+        .dapw {
+            background-color: rgb(244, 143, 3);
+            color: white;
+        }
+
+        .ipe {
+            background-color: rgb(77, 205, 75);
+            color: white;
+        }
+
+        .dwes {
+            background-color: #1168ae;
+            color: white;
+        }
+
+        .pryt {
+            background-color: rgb(169, 6, 96);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <caption><strong>KURSAAL</strong></caption>
+        <thead>
+            <tr>
+                <th colspan="6" class="titulo-horario">HORARIO 2º DAW - CURSO 2026/207</th>
+            </tr>
+            <tr>
+                <th class="esquina-vacia"></th>
+                <th>LUNES</th>
+                <th>MARTES</th>
+                <th>MIÉRCOLES</th>
+                <th>JUEVES</th>
+                <th>VIERNES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="columna-hora">15:45<br>16:45</td>
+                <td class="ing">ING</td>
+                <td class="diw">DIW</td>
+                <td class="wp">WP</td>
+                <td rowspan="2" class="dwec">DWEC</td>
+                <td class="dapw">DAPW</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">16:45<br>17:45</td>
+                <td rowspan="2" class="diw">DIW</td>
+                <td colspan="2" class="ipe">IPE</td>
+                <td rowspan="2" class="dwes">DWES</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">17:45<br>18:45</td>
+                <td class="dwec">DWEC</td>
+                <td class="dapw">DAPW</td>
+                <td class="ipe">IPE</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">18:45<br>19:00</td>
+                <td colspan="5" class="recreo">RECREO</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">19:00<br>20:00</td>
+                <td rowspan="3" class="dwes">DWES</td>
+                <td class="ing">ING</td>
+                <td rowspan="2" class="diw">DIW</td>
+                <td class="dwec">DWEC</td>
+                <td rowspan="2" class="dwec">DWEC</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">20:00<br>21:00</td>
+                <td rowspan="2" class="pryt">PRYT</td>
+                <td rowspan="2" class="wp">WP</td>
+            </tr>
+            <tr>
+                <td class="columna-hora">21:00<br>22:00</td>
+                <td class="dwes">DWES</td>
+                <td class="dwes">DWES</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" class="leyenda">
+                    ING: Inglés<br>
+                    DIW: Diseño de Interfaces Web<br>
+                    DWEC: Desarrollo Web Entorno Cliente<br>
+                    DWES: Desarrollo Web Entorno Servidor<br>
+                    DAPW: Despliegue de Aplicaciones Web<br>
+                    WP: WordPress (Optativa)<br>
+                    IPE: Itinerario Personal para la Empleabilidad<br>
+                    PRYT: Proyecto
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+
+</html>

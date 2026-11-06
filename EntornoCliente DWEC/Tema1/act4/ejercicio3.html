@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <body>
+    <script>
+        function obtenerUltimoDiaMes(año, mes) {
+            // Al pasar mesHumano con el día 0, obtenemos el último día del mes deseado
+            const fecha = new Date(año, mes, 0);
+            return fecha.getDate(); // Devuelve el número del día (28, 29, 30 o 31)
+            }
+            // Pruebas:
+            console.log(obtenerUltimoDiaMes(2026, 2,)); // 28 (Febrero 2026)
+            console.log(obtenerUltimoDiaMes(2024, 2)); // 29 (Febrero 2024 bisiesto)
+            console.log(obtenerUltimoDiaMes(2026, 4)); // 30 (Abril 2026)
+    </script>
+</body>
+</html>

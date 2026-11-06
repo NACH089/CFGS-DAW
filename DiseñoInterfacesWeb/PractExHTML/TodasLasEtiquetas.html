@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo Esencial HTML5</title>
+</head>
+
+<body>
+
+    <!-- Marcador interno de inicio -->
+    <a id="inicio"></a>
+
+    <header>
+        <h1>Mi Sitio Web</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#seccion-datos">Datos</a></li>
+                <li><a href="otrapagina.html#marcador">Enlace Externo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contenedor">
+            <section id="seccion-datos">
+                <h2>Sección de Contenido</h2>
+                <p>Este es un párrafo básico con texto en <strong>negrita semántica</strong>.</p>
+
+                <article>
+                    <h3>Elemento del Artículo</h3>
+                    <img src="imagen.jpg" alt="Descripción de la imagen">
+                </article>
+
+                <!-- Tabla estructurada con todas sus propiedades solicitadas -->
+                <table style="border-collapse: collapse; width: 100%;">
+                    <caption>Datos Demostrativos</caption>
+                    <thead>
+                        <tr>
+                            <th style="border: 1px solid black; padding: .4rem;">Categoría</th>
+                            <th style="border: 1px solid black; padding: .4rem;">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: .4rem;">Multimedia</td>
+                            <td style="border: 1px solid black; padding: .4rem;">Varios</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td style="border: 1px solid black; padding: .4rem;">Total</td>
+                            <td style="border: 1px solid black; padding: .4rem;">1</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+            <section>
+                <h2>Elementos Multimedia e Integraciones</h2>
+
+                <video controls width="320">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+
+                <audio controls>
+                    <source src="audio.mp3" type="audio/mpeg">
+                </audio>
+
+                <svg width="50" height="50">
+                    <circle cx="25" cy="25" r="20" fill="blue" />
+                </svg>
+
+                <iframe src="https://example.com" title="Iframe"></iframe>
+
+                <embed type="video/webm" src="animacion.webm" width="200">
+
+                <object data="archivo.pdf" type="application/pdf" width="200"></object>
+
+                <canvas id="miCanvas" width="100" height="100"></canvas>
+            </section>
+
+            <section>
+                <h2>Formulario Interactivo</h2>
+                <form action="/procesar" method="POST">
+                    <fieldset>
+                        <legend>Formulario de Prueba</legend>
+
+                        <p>
+                            <label for="nombre-usuario">Nombre:</label>
+                            <input type="text" id="nombre-usuario" name="usuario">
+                        </p>
+
+                        <p>
+                            <label for="ciudad">Ciudad:</label>
+                            <input list="ciudades" id="ciudad" name="ciudad">
+                            <datalist id="ciudades">
+                                <option value="Madrid"></option>
+                                <option value="Barcelona"></option>
+                            </datalist>
+                        </p>
+
+                        <p>
+                            <label for="opciones">Elegir:</label>
+                            <select id="opciones" name="opciones">
+                                <option value="1">Opción A</option>
+                                <option value="2">Opción B</option>
+                            </select>
+                        </p>
+
+                        <button type="submit">Haz clic</button>
+                    </fieldset>
+                </form>
+            </section>
+        </div>
+
+        <aside>
+            <h3>Barra Lateral</h3>
+            <p>Contenido secundario del sitio.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>© 2026 Pie de Página Corto.</p>
+    </footer>
+
+</body>
+
+</html>

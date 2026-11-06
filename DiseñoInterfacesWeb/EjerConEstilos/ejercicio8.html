@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Test Al-Ándalus</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #854d0e;
+        }
+
+        fieldset {
+            border: 1px solid #fde68a;
+            background: #fffbeb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #92400e;
+        }
+
+        button {
+            background: #854d0e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-back">&laquo; Volver al Índice</a>
+        <h1>Evaluación: Al-Ándalus y la Reconquista</h1>
+        <form action="#" method="post">
+            <input type="hidden" name="test_id" value="HIST_01">
+
+            <fieldset>
+                <legend>Pregunta 1: ¿En qué año se tomó el Reino de Granada?</legend>
+                <label><input type="radio" name="p1" value="1212"> 1212</label><br>
+                <label><input type="radio" name="p1" value="1492"> 1492</label><br>
+                <label><input type="radio" name="p1" value="1516"> 1516</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Pregunta 2: Monumentos erigidos en época andalusí:</legend>
+                <label><input type="checkbox" name="p2[]" value="alhambra"> La Alhambra de Granada</label><br>
+                <label><input type="checkbox" name="p2[]" value="mezquita"> La Mezquita de Córdoba</label><br>
+                <label><input type="checkbox" name="p2[]" value="escorial"> Monasterio de El Escorial</label>
+            </fieldset>
+
+            <button type="submit">Enviar Respuestas</button>
+        </form>
+    </div>
+</body>
+
+</html>

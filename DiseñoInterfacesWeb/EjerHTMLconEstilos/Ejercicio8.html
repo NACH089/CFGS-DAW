@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cuestionario de Historia de España</title>
+</head>
+
+<body>
+    <h1>Evaluación de Historia: Al-Ándalus y la Reconquista</h1>
+
+    <form action="/evaluar-test" method="post">
+        <!-- Campo oculto para identificar el ID del test -->
+        <input type="hidden" name="test_id" value="HIST_ANDALUS_01">
+
+        <fieldset>
+            <legend>Pregunta 1: ¿En qué año se produjo la toma de Granada por los Reyes Católicos?</legend>
+            <label><input type="radio" name="p1" value="1212"> 1212</label><br>
+            <label><input type="radio" name="p1" value="1492"> 1492</label><br>
+            <label><input type="radio" name="p1" value="1516"> 1516</label>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Pregunta 2: Seleccione los monumentos erigidos en época andalusí (Selección múltiple):</legend>
+            <label><input type="checkbox" name="p2[]" value="alhambra"> La Alhambra de Granada</label><br>
+            <label><input type="checkbox" name="p2[]" value="mezquita"> La Mezquita de Córdoba</label><br>
+            <label><input type="checkbox" name="p2[]" value="escorial"> Monasterio de El Escorial</label><br>
+            <label><input type="checkbox" name="p2[]" value="giralda"> La Giralda de Sevilla</label>
+        </fieldset>
+
+        <br>
+
+        <p>
+            <label for="monarca">Último rey nazarí de Granada:</label>
+            <select id="monarca" name="monarca">
+                <option value="">-- Seleccione una opción --</option>
+                <option value="almanzor">Almanzor</option>
+                <option value="boabdil">Boabdil (Muhammad XII)</option>
+                <option value="abderraman">Abderramán III</option>
+            </select>
+        </p>
+
+        <button type="submit">Enviar Respuestas</button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filas y celdas</title>
+</head>
+
+<body>
+    <table border="1">
+        <caption>Tabla II: Agrupación de celdas en horizontal y verticcal</caption>
+        <tr>
+            <th>Encabezado 1</th>
+            <th>Encabezado 2</th>
+            <th>Encabezado 3</th>
+            <th>Encabezado 4</th>
+        </tr>
+        <tr>
+            <td rowspan="2"> Celda 1<br>Fila 1 y 2 combinadas</td>
+            <td>Celda 2<br>Fila 1</td>
+            <td>Celda 3<br>Fila 1</td>
+            <td>Celda 4<br>Fila 1</td>
+        </tr>
+        <tr>
+            <td colspan="2">Celda 2 y 3 combinadas<br>Fila 2</td>
+            <td>Celda 4<br>Fila 2</td>
+        </tr>
+        <tr>
+            <td>Celda 1<br>Fila 3</td>
+            <td>Celda 2<br>Fila 3</td>
+            <td colspan="2" rowspan="2">Celda 3 y 4 combinadas<br>Fila 3 y 4 combinadas</td>
+        </tr>
+        <tr>
+            <td>Celda 1<br>Fila 4</td>
+            <td>Celda 2<br>Fila 4</td>
+        </tr>
+    </table>
+</body>
+
+</html>

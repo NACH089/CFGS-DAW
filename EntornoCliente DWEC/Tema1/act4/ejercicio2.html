@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function calcularDiasDiferencia(fechaInicio, fechaFin) {
+        const f1 = new Date(fechaInicio);
+        const f2 = new Date(fechaFin);
+
+        // Diferencia en milisegundos
+        const diferenciaMs = f2.getTime() - f1.getTime();
+
+        // Convertimos a días enteros usando Math.round para evitar desajustes horarios
+        return Math.round(diferenciaMs / 86400000);
+        }
+
+        // Prueba:
+        console.log(calcularDiasDiferencia("2026-03-01", "2026-03-10")); // Devuelve 9
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Matrícula DAW</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #16a34a;
+        }
+
+        fieldset {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #16a34a;
+            padding: 0 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        input[list] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button[type="reset"] {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-back">&laquo; Volver al Índice</a>
+        <h1>Solicitud de Matriculación - C.F.G.S. DAW</h1>
+        <form  action="#" method="post">
+            <fieldset>
+                <legend>Datos Personales</legend>
+                <label for="nombre">Nombre Completo:</label> //style="border:5px solid"
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="dni">DNI / NIE:</label>
+                <input type="text" id="dni" name="dni" pattern="[0-9]{8}[A-Za-z]{1}" placeholder="12345678X" required>
+
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" name="email" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferencias del Ciclo</legend>
+                <label for="modalidad">Modalidad:</label>
+                <select id="modalidad" name="modalidad">
+                    <option value="presencial">Presencial (Turno Mañana)</option>
+                    <option value="tarde">Presencial (Turno Tarde)</option>
+                    <option value="distancia">A Distancia / Semipresencial</option>
+                </select>
+
+                <label for="centro">Centro Preferente:</label>
+                <input list="centros" id="centro" name="centro" placeholder="Seleccione centro...">
+                <datalist id="centros">
+                    <option value="IES Saladillo (Algeciras)">
+                    <option value="IES San García (Algeciras)">
+                    <option value="IES Levante (Algeciras)">
+                </datalist>
+            </fieldset>
+
+            <button type="submit">Enviar Solicitud</button>
+            <button type="reset">Limpiar</button>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Informe UT3_2 - Arrays</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 16mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            color: #212529;
+            background: #ffffff;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #0d3b66;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 28pt;
+            margin: 0 0 8mm;
+        }
+
+        h2 {
+            font-size: 17pt;
+            margin: 0 0 5mm;
+            border-bottom: 2px solid #0d3b66;
+            padding-bottom: 2mm;
+        }
+
+        h3 {
+            font-size: 13pt;
+            margin: 0 0 3mm;
+        }
+
+        p {
+            margin: 0 0 3mm;
+        }
+
+        ul {
+            margin: 0 0 4mm 5mm;
+            padding-left: 4mm;
+        }
+
+        li {
+            margin-bottom: 1.5mm;
+        }
+
+        .cover {
+            height: 250mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cover .line {
+            width: 60mm;
+            height: 3px;
+            background: #0d3b66;
+            margin: 0 auto 8mm;
+        }
+
+        .cover .subtitle {
+            font-size: 14pt;
+            color: #495057;
+            margin-bottom: 22mm;
+        }
+
+        .cover-data {
+            display: inline-block;
+            text-align: left;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 8mm 12mm;
+            background: #f8f9fa;
+            font-size: 11pt;
+        }
+
+        .cover-data p {
+            margin: 0 0 2.5mm;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .exercise {
+            page-break-before: always;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 8pt;
+            font-weight: 600;
+            padding: 1mm 2.5mm;
+            border-radius: 3px;
+            color: #ffffff;
+            vertical-align: middle;
+            margin-left: 2mm;
+        }
+
+        .badge-optional {
+            background: #6c757d;
+        }
+
+        .badge-mandatory {
+            background: #198754;
+        }
+
+        .note {
+            background: #e7f1ff;
+            border-left: 4px solid #0d6efd;
+            padding: 3mm 4mm;
+            margin: 4mm 0;
+        }
+
+        .learning {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 2.5mm 3.5mm;
+            margin: 4mm 0;
+            font-size: 9.5pt;
+        }
+
+        pre {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 3mm 4mm;
+            margin: 3mm 0;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 8.4pt;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            page-break-inside: avoid;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 9pt;
+        }
+
+        .captura {
+            display: block;
+            max-width: 100%;
+            max-height: 112mm;
+            width: auto;
+            height: auto;
+            margin: 3mm auto 1.5mm;
+            border: 1px solid #adb5bd;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .caption {
+            text-align: center;
+            font-size: 8.5pt;
+            color: #6c757d;
+            margin: 0 0 3mm;
+        }
+
+        .small {
+            font-size: 9pt;
+            color: #495057;
+        }
+
+        .validation-box {
+            border: 2px solid #198754;
+            background: #f0fff4;
+            border-radius: 6px;
+            padding: 5mm;
+            margin: 4mm 0;
+            text-align: center;
+        }
+
+        .validation-box strong {
+            color: #146c43;
+            font-size: 12pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4mm 0;
+            font-size: 9.5pt;
+        }
+
+        th,
+        td {
+            border: 1px solid #adb5bd;
+            padding: 2.5mm 3mm;
+            text-align: left;
+        }
+
+        th {
+            background: #0d3b66;
+            color: #ffffff;
+        }
+
+        .toc {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 5mm 8mm;
+            background: #f8f9fa;
+        }
+
+        .toc p {
+            margin: 0 0 2mm;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- PORTADA -->
+    <section class="cover">
+        <div class="line"></div>
+        <h1>Ejercicios UT3_2: Arrays</h1>
+        <p class="subtitle">Documento explicativo de la actividad</p>
+        <div class="cover-data">
+            <p><strong>Alumno:</strong> Ignacio Fernández Mira</p>
+            <p><strong>Curso:</strong> 2º DAW</p>
+            <p><strong>Módulo:</strong> Desarrollo web en entorno servidor</p>
+            <p><strong>Fecha:</strong> 30 de octubre de 2026</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCCIÓN -->
+    <section class="page-break">
+        <h2>1. Introducción y objetivos</h2>
+        <p>
+            El objetivo de esta actividad es practicar el uso de arrays en PHP: creación, recorrido,
+            ordenación, arrays multidimensionales, arrays asociativos, conversión a JSON y sustitución
+            de valores.
+        </p>
+        <p>
+            Todos los ejercicios se han integrado en un único archivo <code>index.php</code>. La página
+            utiliza pestañas de Bootstrap para poder visualizar los ocho ejercicios en una sola pantalla,
+            tal y como pide el enunciado.
+        </p>
+
+        <div class="toc">
+            <p><strong>Contenido del documento</strong></p>
+            <p>1. Introducción y objetivos</p>
+            <p>2. Estructura del proyecto y decisiones de implementación</p>
+            <p>3. Resolución de los ejercicios 1 a 8</p>
+            <p>4. Validación HTML con el validador W3C</p>
+            <p>5. Conclusiones y aprendizaje</p>
+            <p>6. Cómo ejecutar el proyecto</p>
+        </div>
+
+        <h3 style="margin-top: 8mm;">Requisitos cumplidos</h3>
+        <ul>
+            <li>Un solo archivo <code>index.php</code> con los ocho ejercicios.</li>
+            <li>Todos los ejercicios dentro de pestañas Bootstrap.</li>
+            <li>Estructura HTML5 básica y válida.</li>
+            <li>Validación del HTML generado con el W3C Nu Html Checker: 0 errores y 0 avisos.</li>
+            <li>Uso exclusivo de arrays y estructuras de control en el ejercicio 8.</li>
+        </ul>
+    </section>
+
+    <!-- ESTRUCTURA -->
+    <section class="page-break">
+        <h2>2. Estructura del proyecto y decisiones de implementación</h2>
+
+        <h3>Organización del código</h3>
+        <p>
+            El archivo <code>index.php</code> está dividido en dos partes claramente diferenciadas:
+        </p>
+        <ul>
+            <li>
+                <strong>Bloque PHP inicial:</strong> se declaran las funciones auxiliares y se preparan
+                todos los arrays y resultados de los ejercicios.
+            </li>
+            <li>
+                <strong>Bloque HTML:</strong> se construye la interfaz con Bootstrap y se imprimen los
+                resultados mediante <code>echo</code> y <code>&lt;?= ?&gt;</code>.
+            </li>
+        </ul>
+
+        <h3>Funciones auxiliares</h3>
+        <p>
+            Para evitar repetir código y para escapar correctamente las salidas, se han definido tres
+            funciones:
+        </p>
+        <pre><code>function e($valor): string
+{
+    return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
+}
+
+function mostrarValores(array $valores): void
+{
+    echo '&lt;div class="d-flex flex-wrap gap-2"&gt;';
+    foreach ($valores as $valor) {
+        echo '&lt;span class="badge text-bg-primary fs-6"&gt;' . e($valor) . '&lt;/span&gt;';
+    }
+    echo '&lt;/div&gt;';
+}
+
+function mostrarAsociativo(array $datos): void
+{
+    echo '&lt;ul class="list-group list-group-flush"&gt;';
+    foreach ($datos as $clave =&gt; $valor) {
+        echo '&lt;li class="list-group-item d-flex justify-content-between align-items-center"&gt;';
+        echo '&lt;span&gt;' . e($clave) . '&lt;/span&gt;';
+        echo '&lt;span class="badge text-bg-primary"&gt;' . e($valor) . '&lt;/span&gt;';
+        echo '&lt;/li&gt;';
+    }
+    echo '&lt;/ul&gt;';
+}</code></pre>
+
+        <h3>Decisiones técnicas</h3>
+        <ul>
+            <li>
+                Se usa <code>random_int()</code> para generar valores aleatorios de forma sencilla y
+                segura.
+            </li>
+            <li>
+                Antes de ordenar, se copia el array original para no perder el orden de generación.
+            </li>
+            <li>
+                Se usa <code>htmlspecialchars()</code> en todas las salidas dinámicas para evitar
+                problemas con caracteres especiales.
+            </li>
+            <li>
+                Las pestañas se implementan con Bootstrap 5.3.3 mediante <code>data-bs-toggle="tab"</code>.
+            </li>
+            <li>
+                La página es responsive: las tarjetas y columnas se adaptan al ancho de pantalla.
+            </li>
+        </ul>
+
+        <div class="note">
+            <strong>Nota sobre la validación:</strong> el validador W3C comprueba HTML, no PHP. Por eso
+            se validó el HTML ya renderizado por <code>index.php</code>, no el código fuente PHP.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 1 -->
+    <section class="exercise">
+        <h2>3. Resolución de los ejercicios</h2>
+        <h3>Ejercicio 1: array de 10 valores aleatorios <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se crea un array vacío y se rellena con un bucle <code>for</code> de 10 iteraciones. En cada
+            iteración se añade un número aleatorio entre 1 y 30. Después se recorre el array con
+            <code>foreach</code> y se muestra cada valor como una etiqueta.
+        </p>
+        <pre><code>$aleatorios = [];
+for ($i = 0; $i &lt; 10; $i++) {
+    $aleatorios[] = random_int(1, 30);
+}</code></pre>
+        <img class="captura" src="capturas/ej1.png" alt="Captura del ejercicio 1">
+        <p class="caption">Captura 1. Array de 10 valores aleatorios entre 1 y 30.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> creación y recorrido de arrays indexados.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 2 -->
+    <section class="exercise">
+        <h3>Ejercicio 2: media, máximos, mínimos y copia ordenada <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se genera un array de 10 números. La media se calcula con <code>array_sum()</code> y
+            <code>count()</code>. Para obtener los tres valores máximos se copia el array, se ordena de
+            mayor a menor con <code>rsort()</code> y se toman los tres primeros con
+            <code>array_slice()</code>. Para los mínimos se usa <code>sort()</code>.
+        </p>
+        <p>
+            La copia <code>$arrayCopiado</code> se ordena con <code>sort()</code>. Se guarda una copia
+            ordenada para mostrarla y, después, se elimina el segundo elemento con
+            <code>array_splice($arrayCopiado, 1, 1)</code>.
+        </p>
+        <pre><code>$media = array_sum($array) / count($array);
+
+$arrayDescendente = $array;
+rsort($arrayDescendente);
+$tresMaximos = array_slice($arrayDescendente, 0, 3);
+
+$arrayAscendente = $array;
+sort($arrayAscendente);
+$tresMinimos = array_slice($arrayAscendente, 0, 3);
+
+$arrayCopiado = $array;
+sort($arrayCopiado);
+$arrayCopiadoOrdenado = $arrayCopiado;
+array_splice($arrayCopiado, 1, 1);</code></pre>
+        <img class="captura" src="capturas/ej2.png" alt="Captura del ejercicio 2">
+        <p class="caption">Captura 2. Media, tres máximos, tres mínimos y copia ordenada.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> cálculo con arrays, ordenación y eliminación de elementos.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 3 -->
+    <section class="exercise">
+        <h3>Ejercicio 3: array multidimensional de países y ciudades <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se crea un array cuyas claves son países y cuyos valores son arrays de tres ciudades. Para
+            mostrar el contenido se recorre el array con <code>foreach</code>. Las ciudades se unen con
+            <code>implode()</code> y se separan con comas.
+        </p>
+        <pre><code>$paises = [
+    'España'  =&gt; ['Almería', 'Talavera de la Reina', 'Murcia'],
+    'Francia' =&gt; ['Marsella', 'París', 'Lyon'],
+    'Cuba'    =&gt; ['La Habana', 'Cienfuegos', 'Santiago de Cuba'],
+];
+
+foreach ($paises as $pais =&gt; $ciudades) {
+    echo '&lt;p&gt;&lt;strong&gt;' . e($pais) . ':&lt;/strong&gt; ' . e(implode(', ', $ciudades)) . '&lt;/p&gt;';
+}</code></pre>
+        <img class="captura" src="capturas/ej3.png" alt="Captura del ejercicio 3">
+        <p class="caption">Captura 3. Recorrido del array multidimensional de países y ciudades.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> arrays multidimensionales y recorrido con <code>foreach</code>.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 4 -->
+    <section class="exercise">
+        <h3>Ejercicio 4: cuatro ordenaciones del array asociativo <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se parte del array de nombres y edades. Se hacen cuatro copias independientes y se ordena
+            cada una con la función adecuada:
+        </p>
+        <ul>
+            <li><code>asort()</code>: orden ascendente por valor, conservando las claves.</li>
+            <li><code>ksort()</code>: orden ascendente por clave.</li>
+            <li><code>arsort()</code>: orden descendente por valor, conservando las claves.</li>
+            <li><code>krsort()</code>: orden descendente por clave.</li>
+        </ul>
+        <pre><code>$porValorAscendente = $personas;
+asort($porValorAscendente);
+
+$porClaveAscendente = $personas;
+ksort($porClaveAscendente);
+
+$porValorDescendente = $personas;
+arsort($porValorDescendente);
+
+$porClaveDescendente = $personas;
+krsort($porClaveDescendente);</code></pre>
+        <img class="captura" src="capturas/ej4.png" alt="Captura del ejercicio 4">
+        <p class="caption">Captura 4. Las cuatro ordenaciones del array asociativo.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> diferencias entre ordenar por valor y por clave, y conservación
+            de claves.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 5 -->
+    <section class="exercise">
+        <h3>Ejercicio 5: capitales ordenadas y en mayúsculas <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se ordena el array de capitales por clave con <code>ksort()</code>. Después se convierten
+            las claves a mayúsculas con <code>array_change_key_case($capitales, CASE_UPPER)</code> y los
+            valores con <code>array_map('strtoupper', $capitales)</code>. El recorrido genera el texto
+            con el formato <code>La capital de PAÍS es CAPITAL</code>.
+        </p>
+        <pre><code>ksort($capitales);
+$capitalesMayusculas = array_change_key_case($capitales, CASE_UPPER);
+$capitalesMayusculas = array_map('strtoupper', $capitalesMayusculas);
+
+foreach ($capitalesMayusculas as $pais =&gt; $capital) {
+    echo 'La capital de &lt;strong&gt;' . e($pais) . '&lt;/strong&gt; es &lt;strong&gt;' . e($capital) . '&lt;/strong&gt;';
+}</code></pre>
+        <img class="captura" src="capturas/ej5.png" alt="Captura del ejercicio 5">
+        <p class="caption">Captura 5. Capitales ordenadas por clave y mostradas en mayúsculas.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> ordenación por clave y transformación de claves y valores.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 6 -->
+    <section class="exercise">
+        <h3>Ejercicio 6: conversión del array a JSON <span class="badge badge-optional">Opcional</span></h3>
+        <p>
+            Se convierte el array de capitales a JSON con <code>json_encode()</code>. Se utilizan las
+            opciones <code>JSON_PRETTY_PRINT</code> para que el resultado sea legible y
+            <code>JSON_UNESCAPED_UNICODE</code> para no escapar caracteres Unicode. El resultado se
+            muestra dentro de un bloque <code>&lt;pre&gt;&lt;code&gt;</code>.
+        </p>
+        <pre><code>$capitalesJson = json_encode(
+    $capitales,
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+);</code></pre>
+        <img class="captura" src="capturas/ej6.png" alt="Captura del ejercicio 6">
+        <p class="caption">Captura 6. Array de capitales convertido a JSON.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> conversión de arrays PHP a JSON y uso de opciones de formato.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 7 -->
+    <section class="exercise">
+        <h3>Ejercicio 7: sustituir valores menores que 5 <span class="badge badge-mandatory">Obligatorio</span></h3>
+        <p>
+            Se generan 50 números aleatorios entre 1 y 10. Se recorre una copia del array por referencia
+            con <code>as &amp;$numero</code> y se sustituyen los valores menores que 5 por la cadena
+            <code>'suspenso'</code>. Al terminar el bucle se llama a <code>unset($numero)</code> para
+            romper la referencia. Se muestran el array original y el modificado.
+        </p>
+        <pre><code>$numeros50 = [];
+for ($i = 0; $i &lt; 50; $i++) {
+    $numeros50[] = random_int(1, 10);
+}
+
+$numeros50Sustituidos = $numeros50;
+foreach ($numeros50Sustituidos as &amp;$numero) {
+    if ($numero &lt; 5) {
+        $numero = 'suspenso';
+    }
+}
+unset($numero);</code></pre>
+        <img class="captura" src="capturas/ej7.png" alt="Captura del ejercicio 7">
+        <p class="caption">Captura 7. Array original y array con los valores menores que 5 sustituidos.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> recorrido por referencia, modificación de arrays y limpieza de
+            referencias con <code>unset()</code>.
+        </div>
+    </section>
+
+    <!-- EJERCICIO 8 -->
+    <section class="exercise">
+        <h3>Ejercicio 8: suma de pares e impares <span class="badge badge-mandatory">Obligatorio</span></h3>
+        <p>
+            Se generan 10 números enteros aleatorios entre 1 y 100. Se recorre el array y se acumulan
+            las sumas de los números pares y de los impares usando el operador módulo
+            <code>%</code>. El resultado se muestra en una tabla con las columnas <strong>Tipo</strong>
+            y <strong>Suma</strong>. En este ejercicio solo se utilizan arrays y estructuras de control.
+        </p>
+        <pre><code>$sumaPares = 0;
+$sumaImpares = 0;
+
+foreach ($numeros as $numero) {
+    if ($numero % 2 === 0) {
+        $sumaPares += $numero;
+    } else {
+        $sumaImpares += $numero;
+    }
+}</code></pre>
+        <img class="captura" src="capturas/ej8.png" alt="Captura del ejercicio 8">
+        <p class="caption">Captura 8. Números generados y tabla con la suma de pares e impares.</p>
+        <div class="learning">
+            <strong>Aprendizaje:</strong> recorrido de arrays, acumuladores y uso del operador módulo.
+        </div>
+    </section>
+
+    <!-- VALIDACIÓN -->
+    <section class="page-break">
+        <h2>4. Validación HTML con el validador W3C</h2>
+        <p>
+            El HTML generado por <code>index.php</code> se ha validado con el servicio
+            <strong>W3C Nu Html Checker</strong>. Para ello se subió el archivo HTML renderizado, ya que
+            el validador no interpreta código PHP.
+        </p>
+
+        <div class="validation-box">
+            <strong>Document checking completed. No errors or warnings to show.</strong>
+        </div>
+
+        <img class="captura" src="capturas/validacion.png" alt="Captura de la validación W3C">
+        <p class="caption">Captura 9. Resultado de la validación W3C: 0 errores y 0 avisos.</p>
+
+        <p class="small">
+            La comprobación se realizó sobre el HTML final que recibe el navegador. De esta forma se
+            valida la estructura real de la página: etiquetas, anidamiento, atributos y contenido.
+        </p>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section class="page-break">
+        <h2>5. Conclusiones y aprendizaje</h2>
+        <p>
+            Esta actividad ha permitido repasar las operaciones más habituales con arrays en PHP:
+        </p>
+        <ul>
+            <li>Creación de arrays indexados y asociativos.</li>
+            <li>Recorrido con <code>foreach</code> y modificación por referencia.</li>
+            <li>Cálculo de medias y sumas con acumuladores.</li>
+            <li>Ordenación por valor y por clave con <code>sort</code>, <code>rsort</code>,
+                <code>asort</code>, <code>arsort</code>, <code>ksort</code> y <code>krsort</code>.</li>
+            <li>Uso de arrays multidimensionales.</li>
+            <li>Conversión de arrays a JSON con <code>json_encode()</code>.</li>
+            <li>Importancia de escapar la salida con <code>htmlspecialchars()</code>.</li>
+        </ul>
+
+        <p>
+            Además, se ha comprobado que las funciones de ordenación asociativa conservan la relación
+            entre clave y valor, mientras que <code>sort()</code> y <code>rsort()</code> reindexan el
+            array. También se ha visto la utilidad de <code>array_slice()</code> para obtener los
+            extremos de un array y de <code>array_splice()</code> para eliminar un elemento concreto.
+        </p>
+
+        <p>
+            Por último, la integración de todos los ejercicios en pestañas Bootstrap permite presentar
+            los resultados de forma ordenada y accesible desde una única página.
+        </p>
+    </section>
+
+    <!-- EJECUCIÓN -->
+    <section class="page-break">
+        <h2>6. Cómo ejecutar el proyecto</h2>
+        <p>El proyecto se compone del archivo <code>index.php</code>. Para ejecutarlo con XAMPP:</p>
+        <ul>
+            <li>Copiar la carpeta del proyecto dentro de <code>C:\xampp\htdocs</code>.</li>
+            <li>Iniciar el servicio Apache desde el panel de control de XAMPP.</li>
+            <li>
+                Abrir en el navegador:
+                <code>http://localhost/Ignacio%20Fdez.%20DWES%20UT3_2/index.php</code>.
+            </li>
+        </ul>
+        <p>También se puede ejecutar con el servidor integrado de PHP:</p>
+        <pre><code>cd "C:\ruta\del\proyecto"
+C:\xampp\php\php.exe -S localhost:8000</code></pre>
+        <p>
+            Después, abrir <code>http://localhost:8000/index.php</code> en el navegador.
+        </p>
+
+        <h3>Comprobaciones realizadas</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Comprobación</th>
+                    <th>Resultado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sintaxis PHP (<code>php -l</code>)</td>
+                    <td>Sin errores</td>
+                </tr>
+                <tr>
+                    <td>Ejecución con PHP 8.0</td>
+                    <td>Sin warnings ni errores</td>
+                </tr>
+                <tr>
+                    <td>Validación W3C del HTML renderizado</td>
+                    <td>0 errores y 0 avisos</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>

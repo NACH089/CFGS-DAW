@@ -1,0 +1,237 @@
+<!-- !-- Ejercicio 1 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ACT2 FUNCIONES</title>
+    <link rel="stylesheet" href="act3.css">
+</head>
+<body>
+    <h1 id="titulo">Modificando el código HTML</h1>
+    <p id="prueba">Modificando el contenido.</p>
+    <button type="button" onclick="cambiarTexto()">
+        Cambiar texto
+    </button>
+    <script>
+        function cambiarTexto() {
+            document.getElementById("prueba").innerHTML =
+                "CAMBIANDO el contenido!";
+            document.getElementById("titulo").innerHTML =
+                "Título cambiado";
+        }
+    </script>
+</body>
+</html>
+
+<!-- !-- Ejercicio 2 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+</head>
+<body>
+    <h1>Prueba de evento</h1>
+    <button type="button" onclick="mostrarMensaje()">
+        Pulsar
+    </button>
+    <script>
+        function mostrarMensaje() {
+            console.log("Este es un mensaje de consola");
+        }
+    </script>
+</body>
+</html>
+
+<!-- !-- Ejercicio 3 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3</title>
+</head>
+<body>
+    <h1>Prueba de ventana emergente</h1>
+    <button type="button" onclick="mostrarAlerta()">
+        Pulsar
+    </button>
+    <script>
+        function mostrarAlerta() {
+            window.alert("Esto es una alerta");
+        }
+    </script>
+</body>
+</html>
+
+
+<!-- !-- Ejercicio 4 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4</title>
+</head>
+<body>
+    <h1>Selecciona un idioma</h1>
+    <p id="saludo">Selecciona un idioma.</p>
+    <button type="button" onclick="ruso()">
+        Ruso
+    </button>
+    <button type="button" onclick="espanol()">
+        Español
+    </button>
+    <button type="button" onclick="ingles()">
+        Inglés
+    </button>
+    <script>
+        function ruso() {
+            document.getElementById("saludo").innerHTML = "PRIVET";
+            document.getElementById("saludo").style.color = "blue";
+        }
+        function espanol() {
+            document.getElementById("saludo").innerHTML = "HOLA";
+            document.getElementById("saludo").style.color = "red";
+        }
+        function ingles() {
+            document.getElementById("saludo").innerHTML = "HELLO";
+            document.getElementById("saludo").style.color = "green";
+        }
+    </script>
+</body>
+</html>
+
+<!-- !-- Ejercicio 5 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5</title>
+</head>
+<body>
+    <h1>Selecciona un idioma</h1>
+    <button type="button" onclick="ruso()">
+        Ruso
+    </button>
+    <button type="button" onclick="espanol()">
+        Español
+    </button>
+    <button type="button" onclick="ingles()">
+        Inglés
+    </button>
+    <script>
+        function ruso() {
+            console.log("PRIVET");
+        }
+        function espanol() {
+            console.log("HOLA");
+        }
+        function ingles() {
+            console.log("HELLO");
+        }
+    </script>
+</body>
+</html>
+
+
+<!-- !-- Ejercicio 6 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6</title>
+</head>
+<body>
+    <h1>Saludos</h1>
+    <script>
+        document.write("<p>HOLA</p>");
+        document.write("<p>HELLO</p>");
+        document.write("<p>PRIVET</p>");
+    </script>
+</body>
+</html>
+
+
+<!-- !-- Ejercicio 7 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7</title>
+</head>
+<body>
+    <h1>Estado del sistema</h1>
+    <p id="estado">Sistema en espera</p>
+    <button type="button" onclick="mostrarHora()">
+        Consola
+    </button>
+    <button type="button" onclick="activarSistema()">
+        Estilo
+    </button>
+    <button type="button" onclick="mostrarAlerta()">
+        Alerta
+    </button>
+    <script>
+        function mostrarHora() {
+            console.log("Hora del sistema");
+        }
+        function activarSistema() {
+            document.getElementById("estado").innerHTML =
+                "Sistema Activo";
+            document.getElementById("estado").style.backgroundColor =
+                "green";
+        }
+        function mostrarAlerta() {
+            window.alert("El proceso ha concluido");
+        }
+    </script>
+</body>
+</html>
+
+
+<!-- !-- Ejercicio 8 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8</title>
+</head>
+<body>
+    <h1>Test de JavaScript</h1>
+    <p id="pregunta">
+        JavaScript puede modificar el contenido de una página.
+    </p>
+    <button type="button" onclick="comprobar(true)">
+        Verdadero
+    </button>
+    <button type="button" onclick="comprobar(false)">
+        Falso
+    </button>
+    <script src="act3.js"></script>
+</body>
+</html>
+
+
+<!-- !-- Ejercicio 9 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Galería Cíclica de Imágenes</h1>
+    <p>Haz clic sobre la imagen para pasar al siguiente fotograma:</p>
+    <!-- Imagen interactiva con evento onclick -->
+    <img
+        id="fotograma"
+        class="visor-imagen"
+        src="assets/pic1.jpg"
+        alt="Fotograma de la secuencia"
+        width="200"
+        height="200"
+        onclick="cambiarImagen()"
+    />
+    <script src="act3.js"></script>
+</body>
+</html>

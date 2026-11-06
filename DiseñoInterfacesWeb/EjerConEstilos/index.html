@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Ejercicios HTML - DAW, Algeciras e Historia</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .tag-algeciras {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .tag-daw {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .tag-historia {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Portal de Ejercicios Prácticos HTML5</h1>
+        <p>Colección modular de 8 prácticas estructuradas: Algeciras, DAW e Historia</p>
+    </header>
+
+    <main class="grid-container">
+
+        <!-- Tarjeta 1 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-algeciras">Algeciras</span>
+                <h2>Ejercicio 1: Horarios del Puerto</h2>
+                <p>Tabla con celdas agrupadas (<code>rowspan</code> y <code>colspan</code>) mostrando itinerarios de
+                    ferries.</p>
+            </div>
+            <a href="ejercicio1.html" class="btn">Ver Ejercicio 1 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-daw">Estudios DAW</span>
+                <h2>Ejercicio 2: Formulario de Matrícula</h2>
+                <p>Agrupación con <code>fieldset</code>, validación de DNI y sugerencias con <code>datalist</code>.</p>
+            </div>
+            <a href="ejercicio2.html" class="btn">Ver Ejercicio 2 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-historia">Historia / Algeciras</span>
+                <h2>Ejercicio 3: Conferencia de 1906</h2>
+                <p>Estructuración semántica de un artículo histórico con citas y contenidos secundarios.</p>
+            </div>
+            <a href="ejercicio3.html" class="btn">Ver Ejercicio 3 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 4 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-daw">Galería</span>
+                <h2>Ejercicio 4: Galería de imágenes</h2>
+                <p>Galería de imágenes aleatorias de distintos escenarios.</p>
+            </div>
+            <a href="ejercicio4.html" class="btn">Ver Ejercicio 4 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 5 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-algeciras">Algeciras</span>
+                <h2>Ejercicio 5: Parque del Estrecho</h2>
+                <p>Formulario con controles de rango, fecha, números acotados y casillas de verificación.</p>
+            </div>
+            <a href="ejercicio5.html" class="btn">Ver Ejercicio 5 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 6 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-404">404</span>
+                <h2>Ejercicio 6: Página no encontrada</h2>
+                <p>Error 404 Página no encontrada.
+            </div>
+            <a href="ejercicio6.html" class="btn">Ver Ejercicio 6 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 7 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-daw">Estudios DAW</span>
+                <h2>Ejercicio 7: Catálogo de Tecnologías</h2>
+                <p>Portal temático estructurado con encabezados, navegación, secciones y pie de página.</p>
+            </div>
+            <a href="ejercicio7.html" class="btn">Ver Ejercicio 7 &raquo;</a>
+        </article>
+
+        <!-- Tarjeta 8 -->
+        <article class="card">
+            <div>
+                <span class="tag tag-historia">Historia</span>
+                <h2>Ejercicio 8: Test sobre Al-Ándalus</h2>
+                <p>Cuestionario con opciones de radio, casillas múltiples y campos ocultos.</p>
+            </div>
+            <a href="ejercicio8.html" class="btn">Ver Ejercicio 8 &raquo;</a>
+        </article>
+
+    </main>
+
+</body>
+
+</html>

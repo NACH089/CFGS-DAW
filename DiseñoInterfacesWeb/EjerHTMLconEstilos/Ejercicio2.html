@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inscripción DAW</title>
+</head>
+
+<body>
+    <h1>Solicitud de Matriculación - C.F.G.S. DAW</h1>
+    <form action="/submit-matricula" method="post">
+
+        <fieldset>
+            <legend>Datos Personales del Alumno</legend>
+            <label for="nombre">Nombre Completo:</label><br>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <label for="dni">DNI / NIE:</label><br>
+            <input type="text" id="dni" name="dni" pattern="[1-9]{8}[A-Za-z]{1}" placeholder="12345678X"
+                required><br><br>
+
+            <label for="email">Correo Electrónico:</label><br>
+            <input type="email" id="email" name="email" required><br>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Preferencias del Ciclo</legend>
+            <label for="modalidad">Modalidad:</label><br>
+            <select id="modalidad" name="modalidad">
+                <option value="presencial">Presencial (Turno Mañana)</option>
+                <option value="tarde">Presencial (Turno Tarde)</option>
+                <option value="distancia">A Distancia / Semipresencial</option>
+            </select><br><br>
+
+            <label for="centro">Centro Educativo Preferente:</label><br>
+            <input list="centros" id="centro" name="centro" placeholder="Escriba o seleccione...">
+            <datalist id="centros">
+                <option value="IES Saladillo (Algeciras)">
+                <option value="IES San García (Algeciras)">
+                <option value="IES Levante (Algeciras)">
+            </datalist><br><br>
+
+            <label>
+                <input type="checkbox" name="repetidor" value="si"> Soy alumno repetidor
+            </label>
+        </fieldset>
+
+        <br>
+        <button type="submit">Enviar Solicitud</button>
+        <button type="reset">Limpiar Formulario</button>
+    </form>
+</body>
+
+</html>

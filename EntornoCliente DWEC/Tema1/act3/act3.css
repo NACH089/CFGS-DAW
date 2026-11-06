@@ -1,0 +1,12 @@
+.visor-imagen {
+    width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border: 3px solid #333;
+    border-radius: 8px;
+    cursor: pointer; /* Muestra el puntero de mano al pasar por encima */
+    transition: transform 0.4s ease;
+}
+.visor-imagen:hover {
+    transform: scale(1.02);
+}

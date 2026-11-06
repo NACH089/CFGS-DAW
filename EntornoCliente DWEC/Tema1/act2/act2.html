@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ACTIVIDAD 2</title>
+
+  <link rel="stylesheet" href="act2.css">
+</head>
+
+<body>
+
+  <h1 id="h1">Modificando el código HTML</h1>
+
+  <p id="prueba">Modificando el contenido.</p>
+
+  <!-- Al hacer clic, document.getElementById localiza el nodo y cambia su texto interno -->
+  <button type="button" onclick="document.getElementById('prueba').innerHTML = 'CAMBIANDO el contenido!'">
+    ¡Dale!
+  </button>
+
+  <button type="button" onclick="
+      document.getElementById('prueba').innerHTML = 'VISCA BARÇA!';
+      document.getElementById('h1').innerHTML = 'VISCA BARÇA!';
+    ">
+    ¡Prueba otra vez!
+  </button>
+
+  <button type="button" onclick="console.log('Este es un mensaje de consola')">
+    Evento en consola
+  </button>
+
+  <button type="button" onclick="window.alert('Esto es una alerta')">
+    Ventana emergente
+  </button>
+
+  <p id="saludo">Selecciona un idioma.</p>
+
+  <button type="button" onclick="
+      document.getElementById('saludo').innerHTML = 'HOLA';
+      document.getElementById('saludo').style.color = 'red';
+    ">
+    Español
+  </button>
+
+  <button type="button" onclick="
+      document.getElementById('saludo').innerHTML = 'HELLO';
+      document.getElementById('saludo').style.color = 'yellow';
+    ">
+    Inglés
+  </button>
+
+  <button type="button" onclick="
+      document.getElementById('saludo').innerHTML = 'PRIVET';
+      document.getElementById('saludo').style.color = 'blue';
+    ">
+    Ruso
+  </button>
+
+  <p id="saludo">Saludo por consola.</p>
+
+  <button type="button" onclick="console.log('HOLA')">
+    Español
+  </button>
+
+  <button type="button" onclick="console.log('HELLO')">
+    Inglés
+  </button>
+
+  <button type="button" onclick="console.log('PRIVET')">
+    Ruso
+  </button>
+
+  <h1>Transformando el código con document.write()</h1>
+
+  <button type="button" onclick="document.write('<h2>¡Hola! (Español)</h2>')">
+    Español
+  </button>
+
+  <button type="button" onclick="document.write('<h2>Hello! (Inglés)</h2>')">
+    Inglés
+  </button>
+
+  <button type="button" onclick="document.write('<h2>Privet! (Ruso)</h2>')">
+    Ruso
+  </button>
+
+  <h1>Estado del Sistema</h1>
+
+  <p id="estado">Sistema en espera</p>
+
+  <!-- Botón 1: Muestra la hora en la consola de desarrollador (F12) -->
+  <button type="button" onclick="mostrarHora()">
+    Consola
+  </button>
+
+  <!-- Botón 2: Modifica contenido y estilo en el DOM -->
+  <button type="button" onclick="activarSistema()">
+    Estilo
+  </button>
+
+  <!-- Botón 3: Ventana modal de aviso -->
+  <button type="button" onclick="notificarFin()">
+    Alerta
+  </button>
+
+  <script>
+    // 1. Emite una traza en la consola de depuración (F12)
+    function mostrarHora() {
+      var hora = new Date().toLocaleTimeString();
+      console.log("Hora del sistema: " + hora);
+    }
+
+    // 2. Modifica el DOM (innerHTML) y el estilo CSS
+    function activarSistema() {
+      var parrafo = document.getElementById("estado");
+      parrafo.innerHTML = "Sistema Activo";
+      parrafo.style.backgroundColor = "lightgreen";
+    }
+
+    // 3. Genera un diálogo modal bloqueante con window.alert()
+    function notificarFin() {
+      window.alert("El proceso ha concluido.");
+    }
+  </script>
+
+<h1>Test Interactivo de Desarrollo Web</h1>
+<!-- Pregunta 1 -->
+  <div class="pregunta">
+  <p>1\. El motor de JavaScript de Google Chrome se llama SpiderMonkey.</p>
+  <button type="button" onclick="evaluar('res1', true, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res1', false, false)">Falso</button>
+  <span id="res1" class="resultado"></span>
+  </div>
+  <!-- Pregunta 2 -->
+  <div class="pregunta">
+  <p>2\. El objeto window representa la ventana global del navegador.</p>
+  <button type="button" onclick="evaluar('res2', false, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res2', true, false)">Falso</button>
+  <span id="res2" class="resultado"></span>
+  </div>
+  <!-- Pregunta 3 -->
+  <div class="pregunta">
+  <p>3\. El método document.write() borra todo el HTML si se ejecuta tras cargar la página.</p>
+  <button type="button" onclick="evaluar('res3', true, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res3', false, false)">Falso</button>
+  <span id="res3" class="resultado"></span>
+  </div>
+  <!-- Pregunta 4 -->
+  <div class="pregunta">
+  <p>4\. El método console.log() muestra una ventana emergente bloqueante al usuario.</p>
+  <button type="button" onclick="evaluar('res4', true, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res4', false, false)">Falso</button>
+  <span id="res4" class="resultado"></span>
+  </div>
+  <!-- Pregunta 5 -->
+  <div class="pregunta">
+  <p>5\. En JavaScript, las propiedades CSS compuestas se escriben en camelCase (ej. backgroundColor).</p>
+  <button type="button" onclick="evaluar('res5', false, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res5', true, false)">Falso</button>
+  <span id="res5" class="resultado"></span>
+  </div>
+  <!-- Pregunta 6 -->
+  <div class="pregunta">
+  <p>6\. Los datos guardados en localStorage se eliminan automáticamente al cerrar la pestaña.</p>
+  <button type="button" onclick="evaluar('res6', true, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res6', false, false)">Falso</button>
+  <span id="res6" class="resultado"></span>
+  </div>
+  <!-- Pregunta 7 -->
+  <div class="pregunta">
+  <p>7\. El árbol DOM es la representación estructurada en memoria de los elementos de la página.</p>
+  <button type="button" onclick="evaluar('res7', false, false)">Verdadero</button>
+  <button type="button" onclick="evaluar('res7', true, false)">Falso</button>
+  <span id="res7" class="resultado"></span>
+  </div>
+  <script>
+    function evaluar(idSpan, eleccionUsuario, esCorrecta) {
+      var span = document.getElementById(idSpan);
+
+      if (eleccionUsuario === esCorrecta) {
+        span.innerHTML = "¡Correcto!";
+        span.style.color = "green";
+      } else {
+        span.innerHTML = "¡Incorrecto!";
+        span.style.color = "red";
+      }
+    }
+  </script>
+
+  <h1>Galería Cíclica de Imágenes</h1>
+  <p>Haz clic sobre la imagen para pasar al siguiente fotograma:</p>
+  <!-- Imagen interactiva con evento onclick -->
+  <img
+      id="fotograma"
+      class="visor-imagen"
+      src="assets/pic1.jpg"
+      alt="Fotograma de la secuencia"
+      width="200"
+      height="200"
+      onclick="cambiarImagen()"
+    />
+  <script src="act2.js"></script>
+</body>
+</html>
