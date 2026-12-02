@@ -1,13 +1,10 @@
-/* Estilos propios (de carousel.css de los ejemplos) */
-.carousel-item {
-  height: 20rem;
+/* Ajustes mínimos: Bootstrap hace el resto */
+.carousel-item img {
+  height: 320px;
+  object-fit: cover;
 }
-.slide-1 {
-  background-color: rgb(243, 25, 18);
-}
-.slide-2 {
-  background-color: #0d6efd;
-}
-.slide-3 {
-  background-color: #198754;
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
 }
