@@ -38,6 +38,7 @@ Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** 
 - `Tramitar pedido` usa `bootstrap.Tab` para abrir la pestaña Envío.
 - `Guardar envío` valida los campos (`novalidate` + `was-validated`) y muestra `alert alert-success`.
 - El aviso incluye `Ver factura`, otro botón con `data-bs-toggle="tab"`.
+- Al guardar, `pintarFactura()` rellena fecha, cliente, líneas del carrito y total (con 3 € de envío).
 
 ## CSS propio (`estilos.css`)
 

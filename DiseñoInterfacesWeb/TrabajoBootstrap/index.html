@@ -128,18 +128,16 @@
                 <h2 class="h5 mb-0">Factura #001</h2>
                 <span class="badge text-bg-success rounded-pill">Pagada</span>
               </div>
-              <p class="text-body-secondary small mb-3">Fecha: 02/12/2026 · Cliente: Nacho</p>
+              <p id="facturaInfo" class="text-body-secondary small mb-3">Fecha: — · Cliente: —</p>
               <table class="table table-bordered">
                 <thead class="table-light">
                   <tr><th>Concepto</th><th class="text-end">Importe</th></tr>
                 </thead>
-                <tbody>
-                  <tr><td>Watchmen</td><td class="text-end">18,95 €</td></tr>
-                  <tr><td>Maus</td><td class="text-end">21,00 €</td></tr>
-                  <tr><td>Envío</td><td class="text-end">3,00 €</td></tr>
+                <tbody id="facturaCuerpo">
+                  <tr><td colspan="2" class="text-body-secondary">Sin compra todavía</td></tr>
                 </tbody>
                 <tfoot>
-                  <tr class="fw-bold"><td>Total</td><td class="text-end">42,95 €</td></tr>
+                  <tr class="fw-bold"><td>Total</td><td id="facturaTotal" class="text-end">—</td></tr>
                 </tfoot>
               </table>
               <button class="btn btn-outline-dark btn-sm">Descargar PDF</button>
@@ -160,27 +158,27 @@
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label class="form-label">Nombre</label>
-                    <input type="text" class="form-control" required placeholder="Nombre" />
+                    <input type="text" class="form-control" name="nombre" required placeholder="Nombre" />
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Apellidos</label>
-                    <input type="text" class="form-control" required placeholder="Apellidos" />
+                    <input type="text" class="form-control" name="apellidos" required placeholder="Apellidos" />
                   </div>
                   <div class="col-12">
                     <label class="form-label">Dirección</label>
-                    <input type="text" class="form-control" required placeholder="Calle, número" />
+                    <input type="text" class="form-control" name="direccion" required placeholder="Calle, número" />
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Ciudad</label>
-                    <input type="text" class="form-control" required placeholder="Ciudad" />
+                    <input type="text" class="form-control" name="ciudad" required placeholder="Ciudad" />
                   </div>
                   <div class="col-md-4">
                     <label class="form-label">Provincia</label>
-                    <input type="text" class="form-control" required placeholder="Provincia" />
+                    <input type="text" class="form-control" name="provincia" required placeholder="Provincia" />
                   </div>
                   <div class="col-md-2">
                     <label class="form-label">CP</label>
-                    <input type="text" class="form-control" required placeholder="41001" />
+                    <input type="text" class="form-control" name="cp" required placeholder="41001" />
                   </div>
                   <div class="col-12">
                     <button type="submit" class="btn btn-dark">Guardar envío</button>
@@ -238,10 +236,26 @@
 
       const formEnvio = document.querySelector('#formEnvio');
       const aviso = document.querySelector('#avisoCompra');
+
+      function pintarFactura() {
+        const valor = name => formEnvio.querySelector(`[name="${name}"]`).value.trim();
+        const cliente = `${valor('nombre')} ${valor('apellidos')}`.trim() || 'Cliente';
+        const subtotal = carrito.reduce((suma, c) => suma + c.precio * c.cantidad, 0);
+        document.querySelector('#facturaInfo').textContent =
+          `Fecha: ${new Date().toLocaleDateString('es-ES')} · Cliente: ${cliente}`;
+        document.querySelector('#facturaCuerpo').innerHTML = carrito.map(c =>
+          `<tr><td>${c.titulo} × ${c.cantidad}</td><td class="text-end">${euros(c.precio * c.cantidad)}</td></tr>`
+        ).join('') + `<tr><td>Envío</td><td class="text-end">${euros(3)}</td></tr>`;
+        document.querySelector('#facturaTotal').textContent = euros(subtotal + 3);
+      }
+
       formEnvio.addEventListener('submit', evento => {
         evento.preventDefault();
         formEnvio.classList.add('was-validated');
-        if (formEnvio.checkValidity()) aviso.classList.remove('d-none');
+        if (formEnvio.checkValidity()) {
+          pintarFactura();
+          aviso.classList.remove('d-none');
+        }
       });
 
       pintarCarrito();
