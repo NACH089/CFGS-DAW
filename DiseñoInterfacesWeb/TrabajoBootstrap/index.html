@@ -151,7 +151,7 @@
             <div class="card-body">
               <div id="avisoCompra" class="alert alert-success d-none" role="alert">
                 Compra realizada. Ya puedes consultar tu factura.
-                <button type="button" class="btn btn-sm btn-outline-success ms-2" data-bs-toggle="tab" data-bs-target="#factura">Ver factura</button>
+                <button type="button" class="btn btn-sm btn-outline-success ms-2" id="verFactura">Ver factura</button>
               </div>
               <h2 class="h5 mb-3">Detalles de envío</h2>
               <form id="formEnvio" novalidate>
@@ -232,6 +232,10 @@
 
       document.querySelector('#tramitar').addEventListener('click', () => {
         bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#envio"]')).show();
+      });
+
+      document.querySelector('#verFactura').addEventListener('click', () => {
+        bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#factura"]')).show();
       });
 
       const formEnvio = document.querySelector('#formEnvio');
