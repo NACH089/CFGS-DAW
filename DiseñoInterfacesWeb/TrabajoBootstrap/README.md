@@ -8,8 +8,8 @@ Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** 
 | --- | --- | --- |
 | Colección | Carrusel + tarjetas de cómics | `carousel`, `card`, `row-cols-*` |
 | Carrito | Productos añadidos | `table`, `table-hover`, `img-thumbnail`, `btn` |
-| Factura | Resumen de compra | `table-bordered`, `badge`, utilidades de texto |
 | Envío | Formulario de datos | `row`/`col-*`, `form-control`, `btn` |
+| Factura | Resumen de compra | `table-bordered`, `badge`, utilidades de texto |
 
 ## Secciones Bootstrap usadas (referencia Eniun)
 
@@ -32,6 +32,12 @@ Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** 
 - Botones `Añadir` con `data-price`: leen título e imagen de su `card`.
 - Script al final de `index.html`: agrupa por título, suma cantidades y recalcula el total.
 - `Quitar` elimina la línea; el carrito muestra `img-thumbnail` con la imagen del cómic.
+
+## Flujo de compra
+
+- `Tramitar pedido` usa `bootstrap.Tab` para abrir la pestaña Envío.
+- `Guardar envío` valida los campos (`novalidate` + `was-validated`) y muestra `alert alert-success`.
+- El aviso incluye `Ver factura`, otro botón con `data-bs-toggle="tab"`.
 
 ## CSS propio (`estilos.css`)
 

@@ -22,10 +22,10 @@
           <button class="nav-link" data-bs-toggle="tab" data-bs-target="#carrito" type="button" role="tab">Carrito</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#factura" type="button" role="tab">Factura</button>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#envio" type="button" role="tab">Envío</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#envio" type="button" role="tab">Envío</button>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#factura" type="button" role="tab">Factura</button>
         </li>
       </ul>
 
@@ -116,7 +116,7 @@
           </div>
           <div class="text-end">
             <p class="fw-bold mb-2"><span id="carritoTotal">0,00 €</span></p>
-            <button class="btn btn-dark">Tramitar pedido</button>
+            <button class="btn btn-dark" id="tramitar">Tramitar pedido</button>
           </div>
         </section>
 
@@ -151,35 +151,39 @@
         <section class="tab-pane fade" id="envio" role="tabpanel">
           <div class="card shadow-sm">
             <div class="card-body">
+              <div id="avisoCompra" class="alert alert-success d-none" role="alert">
+                Compra realizada. Ya puedes consultar tu factura.
+                <button type="button" class="btn btn-sm btn-outline-success ms-2" data-bs-toggle="tab" data-bs-target="#factura">Ver factura</button>
+              </div>
               <h2 class="h5 mb-3">Detalles de envío</h2>
-              <form>
+              <form id="formEnvio" novalidate>
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label class="form-label">Nombre</label>
-                    <input type="text" class="form-control" placeholder="Nombre" />
+                    <input type="text" class="form-control" required placeholder="Nombre" />
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Apellidos</label>
-                    <input type="text" class="form-control" placeholder="Apellidos" />
+                    <input type="text" class="form-control" required placeholder="Apellidos" />
                   </div>
                   <div class="col-12">
                     <label class="form-label">Dirección</label>
-                    <input type="text" class="form-control" placeholder="Calle, número" />
+                    <input type="text" class="form-control" required placeholder="Calle, número" />
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Ciudad</label>
-                    <input type="text" class="form-control" placeholder="Ciudad" />
+                    <input type="text" class="form-control" required placeholder="Ciudad" />
                   </div>
                   <div class="col-md-4">
                     <label class="form-label">Provincia</label>
-                    <input type="text" class="form-control" placeholder="Provincia" />
+                    <input type="text" class="form-control" required placeholder="Provincia" />
                   </div>
                   <div class="col-md-2">
                     <label class="form-label">CP</label>
-                    <input type="text" class="form-control" placeholder="41001" />
+                    <input type="text" class="form-control" required placeholder="41001" />
                   </div>
                   <div class="col-12">
-                    <button type="button" class="btn btn-dark">Guardar envío</button>
+                    <button type="submit" class="btn btn-dark">Guardar envío</button>
                     <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
                   </div>
                 </div>
@@ -226,6 +230,18 @@
         if (!boton) return;
         carrito.splice(Number(boton.dataset.quitar), 1);
         pintarCarrito();
+      });
+
+      document.querySelector('#tramitar').addEventListener('click', () => {
+        bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#envio"]')).show();
+      });
+
+      const formEnvio = document.querySelector('#formEnvio');
+      const aviso = document.querySelector('#avisoCompra');
+      formEnvio.addEventListener('submit', evento => {
+        evento.preventDefault();
+        formEnvio.classList.add('was-validated');
+        if (formEnvio.checkValidity()) aviso.classList.remove('d-none');
       });
 
       pintarCarrito();
