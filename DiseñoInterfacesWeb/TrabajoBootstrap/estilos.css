@@ -1,16 +1,29 @@
 /* Ajustes mínimos: Bootstrap hace el resto */
 .carousel-item img {
-  height: 320px;
-  object-fit: cover;
+  height: 340px;
+  object-fit: contain;
+  background-color: #212529;
+}
+
+.carousel-caption {
+  position: static;
+  padding: 0.75rem;
+  background-color: #212529;
+}
+
+.carousel-caption p {
+  margin-bottom: 0;
 }
 
 .card-img-top {
-  height: 180px;
-  object-fit: cover;
+  height: 240px;
+  object-fit: contain;
+  background-color: #f8f9fa;
 }
 
 .cart-thumb {
-  width: 64px;
-  height: 40px;
-  object-fit: cover;
+  width: 48px;
+  height: 64px;
+  object-fit: contain;
+  background-color: #fff;
 }

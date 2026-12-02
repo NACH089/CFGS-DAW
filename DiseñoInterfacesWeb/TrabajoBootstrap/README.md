@@ -40,6 +40,12 @@ Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** 
 - El aviso incluye `Ver factura`: usa `bootstrap.Tab` para abrir la factura ya rellena.
 - Al guardar, `pintarFactura()` rellena fecha, cliente, líneas del carrito y total (con 3 € de envío).
 
+## Portadas
+
+- Imágenes reales de las portadas desde Open Library (`covers.openlibrary.org`): Watchmen, Maus y Akira.
+
 ## CSS propio (`estilos.css`)
 
-- Altura fija y `object-fit: cover` para carrusel, cards y miniaturas del carrito.
+- Carrusel y cards usan `object-fit: contain` para mostrar la portada vertical completa.
+- El carrusel tiene fondo oscuro y el título queda debajo de la imagen.
+- Miniaturas del carrito en vertical (48×64).
