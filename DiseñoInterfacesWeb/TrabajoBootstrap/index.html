@@ -71,7 +71,7 @@
                 <div class="card-body">
                   <h3 class="h5 card-title">Watchmen</h3>
                   <p class="card-text text-body-secondary">Edición integral.</p>
-                  <button class="btn btn-dark btn-sm">Añadir</button>
+                  <button class="btn btn-dark btn-sm" data-price="18.95">Añadir</button>
                 </div>
               </div>
             </div>
@@ -81,7 +81,7 @@
                 <div class="card-body">
                   <h3 class="h5 card-title">Maus</h3>
                   <p class="card-text text-body-secondary">Novela gráfica.</p>
-                  <button class="btn btn-dark btn-sm">Añadir</button>
+                  <button class="btn btn-dark btn-sm" data-price="21.00">Añadir</button>
                 </div>
               </div>
             </div>
@@ -91,7 +91,7 @@
                 <div class="card-body">
                   <h3 class="h5 card-title">Akira</h3>
                   <p class="card-text text-body-secondary">Tomo 1.</p>
-                  <button class="btn btn-dark btn-sm">Añadir</button>
+                  <button class="btn btn-dark btn-sm" data-price="24.50">Añadir</button>
                 </div>
               </div>
             </div>
@@ -111,26 +111,11 @@
                   <th></th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><img src="https://placehold.co/60x60/212529/f8f9fa?text=W" class="img-thumbnail me-2" alt="Watchmen" />Watchmen</td>
-                  <td>18,95 €</td>
-                  <td>1</td>
-                  <td>18,95 €</td>
-                  <td><button class="btn btn-outline-danger btn-sm">Quitar</button></td>
-                </tr>
-                <tr>
-                  <td><img src="https://placehold.co/60x60/0d6efd/f8f9fa?text=M" class="img-thumbnail me-2" alt="Maus" />Maus</td>
-                  <td>21,00 €</td>
-                  <td>1</td>
-                  <td>21,00 €</td>
-                  <td><button class="btn btn-outline-danger btn-sm">Quitar</button></td>
-                </tr>
-              </tbody>
+              <tbody id="carritoCuerpo"></tbody>
             </table>
           </div>
           <div class="text-end">
-            <p class="fw-bold mb-2">Total: 39,95 €</p>
+            <p class="fw-bold mb-2"><span id="carritoTotal">0,00 €</span></p>
             <button class="btn btn-dark">Tramitar pedido</button>
           </div>
         </section>
@@ -205,6 +190,46 @@
       </div>
     </main>
 
+    <script>
+      const carrito = [];
+      const cuerpo = document.querySelector('#carritoCuerpo');
+      const total = document.querySelector('#carritoTotal');
+      const euros = n => n.toFixed(2).replace('.', ',') + ' €';
+
+      function pintarCarrito() {
+        cuerpo.innerHTML = carrito.map((c, i) => `
+          <tr>
+            <td><img src="${c.img}" alt="${c.titulo}" class="img-thumbnail cart-thumb me-2">${c.titulo}</td>
+            <td>${euros(c.precio)}</td>
+            <td>${c.cantidad}</td>
+            <td>${euros(c.precio * c.cantidad)}</td>
+            <td><button type="button" class="btn btn-outline-danger btn-sm" data-quitar="${i}">Quitar</button></td>
+          </tr>`).join('') || '<tr><td colspan="5" class="text-center text-body-secondary">Carrito vacío</td></tr>';
+        total.textContent = euros(carrito.reduce((suma, c) => suma + c.precio * c.cantidad, 0));
+      }
+
+      document.querySelectorAll('button[data-price]').forEach(boton => {
+        boton.addEventListener('click', () => {
+          const tarjeta = boton.closest('.card');
+          const imagen = tarjeta.querySelector('img');
+          const titulo = tarjeta.querySelector('.card-title').textContent;
+          const precio = Number(boton.dataset.price);
+          const linea = carrito.find(c => c.titulo === titulo);
+          if (linea) linea.cantidad++;
+          else carrito.push({ titulo, precio, img: imagen.src, cantidad: 1 });
+          pintarCarrito();
+        });
+      });
+
+      cuerpo.addEventListener('click', evento => {
+        const boton = evento.target.closest('button[data-quitar]');
+        if (!boton) return;
+        carrito.splice(Number(boton.dataset.quitar), 1);
+        pintarCarrito();
+      });
+
+      pintarCarrito();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

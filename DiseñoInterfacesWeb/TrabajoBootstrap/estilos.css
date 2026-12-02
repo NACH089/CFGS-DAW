@@ -8,3 +8,9 @@
   height: 180px;
   object-fit: cover;
 }
+
+.cart-thumb {
+  width: 64px;
+  height: 40px;
+  object-fit: cover;
+}

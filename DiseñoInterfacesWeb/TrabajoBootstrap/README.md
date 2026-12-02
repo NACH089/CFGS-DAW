@@ -27,6 +27,12 @@ Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** 
 - `data-bs-ride="carousel"`: arranca el carrusel.
 - `data-bs-target="#comicCarousel"` + `data-bs-slide="prev|next"`: controla el carrusel.
 
+## Carrito funcional
+
+- Botones `Añadir` con `data-price`: leen título e imagen de su `card`.
+- Script al final de `index.html`: agrupa por título, suma cantidades y recalcula el total.
+- `Quitar` elimina la línea; el carrito muestra `img-thumbnail` con la imagen del cómic.
+
 ## CSS propio (`estilos.css`)
 
-- Altura fija y `object-fit: cover` para imágenes del carrusel y las cards.
+- Altura fija y `object-fit: cover` para carrusel, cards y miniaturas del carrito.
