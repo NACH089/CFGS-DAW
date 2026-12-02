@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Enrutador SPA</title>
+</head>
+<body>
+    <h1>Portal DAW</h1>
+    <button id="btn-inicio">Inicio</button>
+    <button id="btn-modulos">Módulos DAW</button>
+    <button id="btn-contacto">Contacto</button>
+    <hr>
+    <button id="btn-filtro-1">Filtrar 1º Curso</button>
+    <button id="btn-filtro-2">Filtrar 2º Curso</button>
+    <main id="contenedor-vista"></main>
+    <script>
+        const contenedor = document.getElementById("contenedor-vista");
+        const vistas = {
+            inicio: "<h2>Bienvenido al portal DAW</h2><p>Portal de información del ciclo.</p>",
+            modulos: {
+                todos: "<h2>Módulos DAW</h2><p>Programación, Bases de Datos, Lenguajes de Marcas, Sistemas Informáticos, DWEC, DWES, DIW y Despliegue.</p>",
+                primero: "<h2>1º DAW</h2><p>Programación, Bases de Datos, Lenguajes de Marcas y Sistemas Informáticos.</p><p>Filtro de 1º Curso activo.</p>",
+
+                segundo: "<h2>2º DAW</h2><p>DWEC, DWES, DIW y Despliegue.</p><p>Filtro de 2º Curso activo.</p>"
+            },
+            contacto: "<h2>Contacto</h2><p>Departamento de informática.</p><p>Email: informatica@ies.es</p>"
+        };
+        function actualizarVista(estado) {
+            if (!estado || !estado.seccion) {
+                estado = { seccion: "inicio" };
+            }
+            if (estado.seccion === "inicio") {
+                contenedor.innerHTML = vistas.inicio;
+            } else if (estado.seccion === "modulos") {
+                if (estado.filtro === "primero") {
+                    contenedor.innerHTML = vistas.modulos.primero;
+                } else if (estado.filtro === "segundo") {
+                    contenedor.innerHTML = vistas.modulos.segundo;
+                } else {
+                    contenedor.innerHTML = vistas.modulos.todos;
+                }
+            } else if (estado.seccion === "contacto") {
+                contenedor.innerHTML = vistas.contacto;
+            }
+        }
+        // Navegación principal
+        document.getElementById("btn-inicio").onclick = () => {
+            const estado = { seccion: "inicio" };
+            history.pushState(estado, "", "/inicio");
+            actualizarVista(estado);
+        };
+        document.getElementById("btn-modulos").onclick = () => {
+            const estado = { seccion: "modulos" };
+            history.pushState(estado, "", "/modulos");
+            actualizarVista(estado);
+        };
+        document.getElementById("btn-contacto").onclick = () => {
+            const estado = { seccion: "contacto" };
+            history.pushState(estado, "", "/contacto");
+            actualizarVista(estado);
+        };
+        // Filtros: replaceState no crea nuevas entradas
+        document.getElementById("btn-filtro-1").onclick = () => {
+            const estado = {
+                seccion: "modulos",
+                filtro: "primero"
+            };
+            history.replaceState(estado, "", "/modulos?curso=1");
+            actualizarVista(estado);
+        };
+        document.getElementById("btn-filtro-2").onclick = () => {
+            const estado = {
+                seccion: "modulos",
+                filtro: "segundo"
+            };
+            history.replaceState(estado, "", "/modulos?curso=2");
+            actualizarVista(estado);
+        };
+        // Control de Atrás y Adelante
+        window.onpopstate = (event) => {
+            actualizarVista(event.state);
+        };
+        // Vista inicial
+        history.replaceState(
+            { seccion: "inicio" },
+            "",
+            location.pathname
+        );
+        actualizarVista(history.state);
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.7.6 - Matrícula Multipaso</title>
+</head>
+
+<body>
+    <h2>Asistente de Matrícula DWEC</h2>
+
+    <!-- Paso 1 -->
+    <div id="paso1">
+        <h3>Paso 1: Datos Personales</h3>
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="text" id="dni" placeholder="DNI">
+        <button id="btnSiguiente">Siguiente ➡️</button>
+    </div>
+
+    <!-- Paso 2 -->
+    <div id="paso2" style="display: none;">
+        <h3>Paso 2: Selección de Módulos</h3>
+        <label><input type="checkbox" class="mod" value="DWEC"> DWEC</label><br>
+        <label><input type="checkbox" class="mod" value="DWES"> DWES</label><br>
+        <label><input type="checkbox" class="mod" value="DIW"> DIW</label><br><br>
+        <button id="btnAtras">⬅️ Atrás</button>
+        <button id="btnConfirmar">Confirmar Matrícula</button>
+    </div>
+
+    <div id="resumen" style="margin-top:20px; font-weight:bold;"></div>
+
+    <script>
+        const paso1 = document.getElementById("paso1");
+        const paso2 = document.getElementById("paso2");
+        const elNombre = document.getElementById("nombre");
+        const elDni = document.getElementById("dni");
+        const resumen = document.getElementById("resumen");
+
+        // Guardar Paso 1 e ir a Paso 2
+        document.getElementById("btnSiguiente").addEventListener("click", () => {
+            const nombre = elNombre.value.trim();
+            const dni = elDni.value.trim();
+            if (!nombre || !dni) return alert("Rellena todos los campos.");
+
+            sessionStorage.setItem("matricula_paso1", JSON.stringify({ nombre, dni }));
+            mostrarPaso(2);
+        });
+
+        // Volver a Paso 1
+        document.getElementById("btnAtras").addEventListener("click", () => mostrarPaso(1));
+
+        // Finalizar y vaciar sessionStorage
+        document.getElementById("btnConfirmar").addEventListener("click", () => {
+            const p1 = JSON.parse(sessionStorage.getItem("matricula_paso1") || "{}");
+            const seleccionados = Array.from(document.querySelectorAll(".mod:checked")).map(c => c.value);
+
+            resumen.innerHTML = `✅ Matrícula confirmada para ${p1.nombre} (${p1.dni}) en: ${seleccionados.join(", ")}`;
+            sessionStorage.removeItem("matricula_paso1");
+            paso1.style.display = "none";
+            paso2.style.display = "none";
+        });
+
+        function mostrarPaso(num) {
+            if (num === 2) {
+                paso1.style.display = "none";
+                paso2.style.display = "block";
+            } else {
+                paso1.style.display = "block";
+                paso2.style.display = "none";
+            }
+        }
+
+        // Restaurar estado si se pulsa F5 a mitad de proceso
+        const guardadoP1 = sessionStorage.getItem("matricula_paso1");
+        if (guardadoP1) {
+            const datos = JSON.parse(guardadoP1);
+            elNombre.value = datos.nombre;
+            elDni.value = datos.dni;
+            mostrarPaso(2);
+        }
+    </script>
+</body>
+
+</html>

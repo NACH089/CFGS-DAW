@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.4.2 - Métodos Modernos de Mutación</title>
+</head>
+<body>
+    <h2>Gestor de Tareas</h2>
+    <ul id="listaTareas">
+        <li>Tarea inicial</li>
+    </ul>
+    <input type="text" id="txtTarea" placeholder="Escribe una tarea...">
+    <br><br>
+    <button id="btnFinal">Añadir al final (append)</button>
+    <button id="btnPrincipio">Añadir al principio (prepend)</button>
+    <button id="btnReiniciar">Reiniciar lista (replaceChildren)</button>
+    <script>
+        const lista = document.getElementById("listaTareas");
+        const input = document.getElementById("txtTarea");
+
+        // 1. Añadir al final con append()
+        document.getElementById("btnFinal").addEventListener("click", () => {
+            const texto = input.value.trim();
+            if (!texto) return; // Control de campo vacío
+            const li = document.createElement("li");
+            li.textContent = texto;
+            lista.append(li); // Inserta como último hijo
+            input.value = "";
+        });
+
+        // 2. Añadir al principio con prepend()
+        document.getElementById("btnPrincipio").addEventListener("click", () => {
+            const texto = input.value.trim();
+            if (!texto) return;
+            const li = document.createElement("li");
+            li.textContent = texto;
+            lista.prepend(li); // Inserta como primer hijo
+            input.value = "";
+        });
+
+        // 3. Reiniciar lista con replaceChildren()
+        document.getElementById("btnReiniciar").addEventListener("click", () => {
+            const li = document.createElement("li");
+            li.textContent = "Lista reiniciada";
+            lista.replaceChildren(li); // Sustituye todo el contenido en una sola operación
+            input.value = "";
+        });
+    </script>
+</body>
+
+</html>

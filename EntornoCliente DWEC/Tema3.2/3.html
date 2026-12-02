@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor de conexión</title>
+</head>
+<body>
+    <h1>Estado de conexión</h1>
+
+    <h2 id="estado"></h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Fecha y hora</th>
+                <th>Evento</th>
+            </tr>
+        </thead>
+        <tbody id="registro"></tbody>
+    </table>
+
+    <button onclick="location.replace('soporte.html')">
+        Ir a soporte
+    </button>
+
+    <script>
+        function actualizarEstado() {
+            const conectado = navigator.onLine;
+            const estado = document.getElementById("estado");
+
+            estado.textContent = conectado
+                ? "Conexión Estable"
+                : "Sin Conexión";
+
+            estado.style.color = conectado ? "green" : "red";
+        }
+
+        function registrarEvento(evento) {
+            const fecha = Temporal.Now.zonedDateTimeISO()
+                .toString();
+
+            document.getElementById("registro").innerHTML += `
+                <tr>
+                    <td>${fecha}</td>
+                    <td>${evento}</td>
+                </tr>
+            `;
+
+            actualizarEstado();
+        }
+
+        window.ononline = () => registrarEvento("Conectado");
+        window.onoffline = () => registrarEvento("Sin conexión");
+
+        actualizarEstado();
+    </script>
+</body>
+</html>

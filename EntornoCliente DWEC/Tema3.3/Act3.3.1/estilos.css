@@ -1,0 +1,19 @@
+/* Estado inicial: 200x100 px y borde rojo */
+.caja-inicial {
+    width: 200px;
+    height: 100px;
+    border: 2px solid red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Modificador: 300x250 px con borde discontinuo verde */
+.caja-modificada {
+    width: 300px;
+    height: 250px;
+    border: 3px dashed green;
+    background-color: #e8f5e9;
+}

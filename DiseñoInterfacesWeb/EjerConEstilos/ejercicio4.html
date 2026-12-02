@@ -3,53 +3,63 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Galería de fotos</title>
+    <title>Imágenes</title>
+    <style>
+        body {
+            font-family: system-ui;
+            margin: 1rem
+        }
+
+
+        .grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+        }
+
+            figcaption {
+                text-align: center;
+                margin-top: .4rem;
+                font-size: .9rem;
+                color: #555
+            }
+    </style>
 </head>
 
-<body style="font-family: system-ui; margin: 1rem;">
-    <div class="container">
-        <a href="index.html" class="btn-back">&laquo; Volver al Índice</a>
-    <h1>Galería de primavera</h1>
-
-    <section class="grid"
-        style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/1/600/400" alt="Paisaje 1" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Río al atardecer
-            </figcaption>
+<body>
+    <h1 style="text-align: center;">IMÁGENES DE MUESTRA
+    </h1>
+    <section>
+        <!-- Reemplaza las URLs si quieres imágenes propias -->
+        <figure>
+            <img src="https://picsum.photos/seed/1/600/400" alt="Paisaje 1" />
+            <figcaption>Imagen 1</figcaption>
         </figure>
 
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/2/600/400" alt="Paisaje 2" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Campo en flor
-            </figcaption>
+        <figure>
+            <img src="https://picsum.photos/seed/2/600/400" alt="Paisaje 2" />
+            <figcaption>Imagen 2</figcaption>
+        </figure> <!-- (dentro de <section>) style="display: grid; grid-template-columns: repeat(2,1fr); gap: 15px;" -->
+
+        <figure>
+            <img src="https://picsum.photos/seed/3/600/400" alt="Paisaje 3" alt="Ferrari" />
+            <figcaption>Imagen 3</figcaption>
         </figure>
 
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/3/600/400" alt="Paisaje 3" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Nubes primaverales
-            </figcaption>
+        <figure>
+            <img src="https://picsum.photos/seed/4/600/400" alt="Paisaje 4" />
+            <figcaption>Imagen 4</figcaption>
+        </figure>
+        <figure>
+            <img src="https://picsum.photos/seed/5/600/400" alt="Paisaje 5" />
+            <figcaption>Imagen 5</figcaption>
+
         </figure>
 
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/4/600/400" alt="Paisaje 4" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Lago cristalino
-            </figcaption>
+        <figure>
+            <img src="https://picsum.photos/seed/6/600/400" alt="Paisaje 6" />
+            <figcaption>Imagen 6</figcaption>
         </figure>
-
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/5/600/400" alt="Paisaje 5" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Sendero verde
-            </figcaption>
-        </figure>
-
-        <figure style="margin: 0; border: 1px solid #ddd; padding: .5rem; border-radius: 4px;">
-            <img src="https://picsum.photos/seed/6/600/400" alt="Paisaje 6" style="width: 100%; display: block;" />
-            <figcaption style="text-align: center; margin-top: .4rem; font-size: .9rem; color: #555;">Flores silvestres
-            </figcaption>
-        </figure>
-    </div>
     </section>
 </body>
 

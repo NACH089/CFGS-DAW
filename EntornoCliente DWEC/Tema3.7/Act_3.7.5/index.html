@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.7.5 - Banner RGPD</title>
+    <style>
+        #bannerRGPD {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1e293b;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Página Principal</h1>
+    <button id="btnReset">Restablecer Consentimiento</button>
+
+    <div id="bannerRGPD">
+        <p>Este sitio utiliza cookies para mejorar tu experiencia. ¿Aceptas la política?</p>
+        <button id="btnAceptar">Aceptar Todas (30 días)</button>
+        <button id="btnRechazar">Rechazar (Sesión)</button>
+    </div>
+
+    <script>
+        const banner = document.getElementById("bannerRGPD");
+
+        function tieneCookieRGPD() {
+            return document.cookie.split(";").some(c => c.trim().startsWith("rgpd_consentimiento="));
+        }
+
+        function verificarBanner() {
+            if (tieneCookieRGPD()) {
+                banner.style.display = "none";
+            } else {
+                banner.style.display = "block";
+            }
+        }
+
+        document.getElementById("btnAceptar").addEventListener("click", () => {
+            // Cookie duradera de 30 días (30 * 24 * 3600 = 2592000 seg)
+            document.cookie = "rgpd_consentimiento=aceptado; max-age=2592000; path=/; SameSite=Lax";
+            verificarBanner();
+        });
+
+        document.getElementById("btnRechazar").addEventListener("click", () => {
+            // Cookie de sesión (sin max-age)
+            document.cookie = "rgpd_consentimiento=rechazado; path=/; SameSite=Lax";
+            verificarBanner();
+        });
+
+        document.getElementById("btnReset").addEventListener("click", () => {
+            document.cookie = "rgpd_consentimiento=; max-age=0; path=/";
+            verificarBanner();
+        });
+
+        verificarBanner();
+    </script>
+</body>
+
+</html>

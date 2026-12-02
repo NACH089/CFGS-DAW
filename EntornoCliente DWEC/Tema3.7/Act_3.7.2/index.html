@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.5.1 - Gestor de Pacientes</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <h2>Gestión de Citas Médicas</h2>
+
+        <!-- Botón principal de apertura -->
+        <button id="btn-abrir-modal" class="btn-principal">+ Registrar Cita de Paciente</button>
+
+        <!-- Tabla de registros -->
+        <table id="tabla-pacientes">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Especialidad</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+                <!-- Filas dinámicas -->
+            </tbody>
+        </table>
+
+        <!-- Modal nativo <dialog> -->
+        <dialog id="modal-paciente">
+            <form id="form-paciente">
+                <h3>Alta de Cita Médica</h3>
+
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana García" required>
+
+                <label for="especialidad">Especialidad:</label>
+                <select id="especialidad" name="especialidad" required>
+                    <option value="" disabled selected>Selecciona especialidad...</option>
+                    <option value="Cardiología">Cardiología</option>
+                    <option value="Dermatología">Dermatología</option>
+                    <option value="Traumatología">Traumatología</option>
+                    <option value="Pediatría">Pediatría</option>
+                </select>
+
+                <label for="fecha">Fecha de la cita:</label>
+                <input type="date" id="fecha" name="fecha" required>
+
+                <div class="acciones-form">
+                    <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-guardar">Guardar Cita</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>

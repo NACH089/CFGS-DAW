@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.7.3 - Tareas localStorage</title>
+</head>
+
+<body>
+    <h2>Lista de Tareas Pendientes</h2>
+    <input type="text" id="txtTarea" placeholder="Nueva tarea...">
+    <button id="btnAñadir">Añadir Tarea</button>
+    <button id="btnLimpiar">Limpiar Todo</button>
+
+    <ul id="listaTareas"></ul>
+
+    <script>
+        const input = document.getElementById("txtTarea");
+        const lista = document.getElementById("listaTareas");
+
+        // Cargar del localStorage o iniciar lista vacía
+        let tareas = JSON.parse(localStorage.getItem("tareas_pendientes") || "[]");
+
+        function renderizar() {
+            lista.replaceChildren();
+            tareas.forEach((t) => {
+                const li = document.createElement("li");
+                li.textContent = t;
+                lista.append(li);
+            });
+        }
+
+        document.getElementById("btnAñadir").addEventListener("click", () => {
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            tareas.push(texto);
+            localStorage.setItem("tareas_pendientes", JSON.stringify(tareas));
+            input.value = "";
+            renderizar();
+        });
+
+        document.getElementById("btnLimpiar").addEventListener("click", () => {
+            localStorage.removeItem("tareas_pendientes");
+            tareas = [];
+            lista.replaceChildren();
+        });
+
+        renderizar();
+    </script>
+</body>
+
+</html>

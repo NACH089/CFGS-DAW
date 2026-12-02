@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador de URLs</title>
+</head>
+<body>
+    <h1>Analizador de URL</h1>
+    <div id="resultado"></div>
+    <button onclick="location.reload()">Recargar página</button>
+
+    <script>
+        const url = window.location;
+
+        document.getElementById("resultado").innerHTML = `
+            <p>Protocolo: ${url.protocol}</p>
+            <p>Servidor: ${url.hostname}</p>
+            <p>Puerto: ${url.port || "Por defecto"}</p>
+            <p>Ruta: ${url.pathname}</p>
+            <p>Parámetros: ${url.search || "Ninguno"}</p>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+			aside {
+				width: 30%;
+				padding-left: 15px;
+				margin-left: 15px;
+				float: right;
+				font-style: italic;
+				background-color: lightgray;
+				display: inline-block;
+				vertical-align: top;
+				border: 1px dotted blue;
+				word-wrap: break-word;
+				position: sticky;
+				top: 0;
+			}
+
+			.container {
+				height: 100;
+				background-color: aqua;
+			}
+
+			h1, p {
+				text-align: center;
+				line-height: 100vh;
+			}
+
+			html, body{
+				
+			}
+
+			footer {
+				text-align: center;
+				padding: 3px;
+				background-color: DarkSalmon;
+				color: white;
+			}
+
+			nav {
+				padding: 1rem;
+				background-color: grey;
+				border: 3px solid red;
+				position: sticky;
+			}
+
+			aside p {
+				color: green;
+			}
+
+			header h3 {
+				color: purple;
+			}
+
+			article>p {
+				color: red;
+			}
+
+			.clase1 {
+				color: pink;
+			}
+
+			.id {
+				color: orange;
+			}
+
+			section>article>p {
+				color: yellow;
+			}
+
+			article>header>h3 {
+				color: brown;
+			}
+
+			header+p {
+				color: blue;
+			}
+
+			* {
+				font-style: italic;
+			}
+
+			/* 1. (*) Selecciona todos los elementos del DOM */
+			* {
+				box-sizing: border-box;
+				font-family: Arial, sans-serif;
+			}
+
+			/* 2. (etiqueta) Selecciona todas las etiquetas indicadas */
+			body {
+				font-size: clamp(20px,3vw,20px);
+			}
+
+			aside {
+				width: 30%;
+				float: right;
+				background-color: lightgray;
+				padding-left: 15px;
+				border: 1px dotted blue;
+			}
+
+			/* 3. (.class) Selección de los elementos con la clase .class */
+			.id {
+				background-color: DarkSalmon;
+				padding-left: 15px;
+			}
+
+			/* 4. (#id) Selección del elemento con id #id 
+    (Nota: En el HTML proporcionado no hay ningún atributo id="", 
+    pero así se declararía si añadieras por ejemplo <section id="principal">) */
+			#principal {
+				margin-left: 15px;
+			}
+
+			/* 5. (sel1 sel2) Selección de sel2 dentro de sel1 (descendientes directos o indirectos) */
+			section p {
+				word-wrap: break-word;
+				line-height: 1.5;
+			}
+
+			/* 6. (.class1.class2) Selección de elementos que tengan AMBAS clases a la vez 
+    		(Nota: En tu HTML actual no hay elementos con dos clases simultáneas, 
+    		funcionaría con algo como <p class="clase1 id">) */
+			.clase1.id {
+				font-weight: bold;
+				text-transform: uppercase;
+			}
+
+			/* 7. (sel1.class1) Selección de todas las etiquetas sel1 que tengan la clase class1 */
+			p.clase1 {
+				color: darkblue;
+				font-weight: bold;
+				border-bottom: 2px solid blue;
+			}
+
+			/* 8. (sel1, sel2) Selección múltiple de todos los selectores separados por comas */
+			header,
+			nav,
+			footer {
+				text-align: center;
+				padding: 1rem;
+				border: 3px solid red;
+			}
+
+			/* 9. (sel1 > sel2) Selección de sel2 cuando es hijo DIRECTO de sel1 */
+			body>header {
+				background-color: #f0f0f0;
+				position: sticky;
+				top: 0;
+			}
+
+			/* 10. (sel1 + sel2) Selección de sel2 cuando es hermano inmediatamente posterior a sel1 */
+			header+nav {
+				background-color: #e0e0e0;
+				margin-top: 5px;
+				margin-bottom: 15px;
+			}

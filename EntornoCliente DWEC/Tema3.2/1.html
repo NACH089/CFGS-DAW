@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Auditar Entorno</title>
+</head>
+<body>
+    <h1>Auditoría del navegador</h1>
+    <button onclick="auditar()">Auditar Entorno</button>
+    <div id="resultado"></div>
+
+    <script>
+        function auditar() {
+            document.getElementById("resultado").innerHTML = `
+                <p>Idioma: ${navigator.language}</p>
+                <p>Conexión: ${navigator.onLine ? "Conectado" : "Sin conexión"}</p>
+                <p>Ventana: ${window.innerWidth} x ${window.innerHeight}</p>
+                <p>Monitor: ${screen.width} x ${screen.height}</p>
+            `;
+        }
+    </script>
+</body>
+</html>

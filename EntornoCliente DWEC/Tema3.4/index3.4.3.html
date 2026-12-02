@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.4.3 - textContent vs innerHTML</title>
+</head>
+<body>
+    <h2>Comprobador de Inyección y Seguridad</h2>
+    <input type="text" id="campoEntrada" style="width: 400px;"
+        value="<strong>Texto en Negrita</strong> y <span style='color:red;'>Color Rojo</span>">
+    <br><br>
+    <button id="btnTextoSeguro">Insertar como Texto Seguro (textContent)</button>
+    <button id="btnHTML">Insertar como HTML (innerHTML)</button>
+    <div id="visorResultados" style="margin-top: 20px; padding: 15px; border: 1px solid #aaa;">
+        Esperando interacción...
+    </div>
+    <script>
+        const entrada = document.getElementById("campoEntrada");
+        const visor = document.getElementById("visorResultados");
+
+        // Inserción segura: escapa etiquetas y las dibuja como texto literal (inmune a XSS)
+        document.getElementById("btnTextoSeguro").addEventListener("click", () => {
+            visor.textContent = entrada.value;
+        });
+
+        // Inserción de marcado: interpreta y renderiza las etiquetas y estilos
+        document.getElementById("btnHTML").addEventListener("click", () => {
+            visor.innerHTML = entrada.value;
+        });
+    </script>
+</body>
+</html>

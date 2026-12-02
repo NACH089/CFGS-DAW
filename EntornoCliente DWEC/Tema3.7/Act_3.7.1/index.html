@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 3.7.1 - Cookies</title>
+    <script src="utilidades-cookies.js"></script>
+</head>
+
+<body>
+    <h2>Gestión de Cookies: alumnoActual</h2>
+    <button id="btnGuardar">Guardar Cookie (7 días)</button>
+    <button id="btnLeer">Leer Cookie</button>
+    <button id="btnEliminar">Eliminar Cookie</button>
+    <p id="salida"></p>
+    <script>
+        const salida = document.getElementById("salida");
+
+        document.getElementById("btnGuardar").addEventListener("click", () => {
+            setCookie("alumnoActual", "María López", 7);
+            salida.textContent = "✅ Cookie 'alumnoActual' guardada por 7 días.";
+        });
+
+        document.getElementById("btnLeer").addEventListener("click", () => {
+            const valor = getCookie("alumnoActual");
+            salida.textContent = valor ? `Valor leído: ${valor}` : "⚠️ Cookie no encontrada.";
+        });
+
+        document.getElementById("btnEliminar").addEventListener("click", () => {
+            deleteCookie("alumnoActual");
+            salida.textContent = "🗑️ Cookie 'alumnoActual' eliminada.";
+        });
+    </script>
+</body>
+</html>

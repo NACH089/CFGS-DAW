@@ -1,0 +1,30 @@
+body.modo-oscuro {
+    background-color: #11191f;
+    color: #f1f5f9;
+}
+
+.caja {
+    margin-top: 1.5rem;
+    padding: 15px;
+    border-left: 8px solid gray;
+    transition: all 0.3s ease;
+}
+
+.estado-pendiente {
+    background-color: #fef9c3;
+    border-left-color: #eab308;
+    color: #713f12;
+}
+
+.estado-completado {
+    background-color: #dcfce7;
+    border-left-color: #22c55e;
+    color: #14532d;
+}
+
+/* Requisito A: Clase .estado-error */
+.estado-error {
+    background-color: #fee2e2;
+    border-left-color: #ef4444;
+    color: #7f1d1d;
+}
